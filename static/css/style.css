@@ -1,0 +1,79 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f1f5f9;
+}
+.academic-title {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Edit indications */
+[contenteditable="true"]:hover {
+    outline: 2px dashed #3b82f6;
+    outline-offset: 4px;
+    background-color: #f0fdf4;
+    cursor: pointer;
+}
+[contenteditable="true"]:focus {
+    outline: 2px solid #1d4ed8;
+    background-color: #ffffff;
+}
+
+/* Interactive portrait A4 view on web browser with EXACTLY 2cm padding on all sides */
+#cv-document {
+    width: 210mm;
+    min-height: 297mm;
+    background-color: #ffffff;
+    margin: 2rem auto;
+    padding: 20mm 20mm 20mm 20mm; /* Exactly 2cm padding/margin on all 4 sides */
+    box-sizing: border-box;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+/* PDF mode temporarily flattens borders and shadows to preserve exact rendering */
+.pdf-mode {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 170mm !important;
+    min-height: auto !important;
+}
+
+/* Hide interactive elements in PDF capture */
+.pdf-mode .no-print {
+    display: none !important;
+}
+
+/* Prevent page breaks inside items during print/PDF generation */
+.group, li, h1, h2, h3, img, .border-b-2 {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+}
+
+/* Hide dashed lines and extra buttons during print */
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background-color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    #cv-document {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important; /* Remove screen padding to avoid double margins */
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+    }
+    @page {
+        size: A4 portrait;
+        margin: 20mm; /* Native 2cm margin on every printed page */
+    }
+}
